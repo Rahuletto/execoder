@@ -22,8 +22,8 @@
     "@uiw/react-codemirror": "^4.21.9",
     "@vercel/analytics": "^1.0.2",
     "eslint": "8.47.0",
-    "eslint-config-next": "13.4.19",
-    "next": "13.4.19",
+    "eslint-config-next": "15.5.29",
+    "next": "15.5.29",
     "prettier": "^2.8.8",
     "react": "18.2.0",
     "react-contexify": "^6.0.0",
@@ -35,6 +35,10 @@
     "wandbox-api-updated": "^1.0.4"
   },
   "overrides": {
+    "cross-spawn": "^7.1.1",
+    "source-map-js": "^1.2.2",
+    "zod": "^4.6.6",
+    "micromatch": "^4.0.8",
     "braces": "^3.0.3"
   }
 }
