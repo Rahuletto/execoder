@@ -39,6 +39,6 @@
     "source-map-js": "^1.2.2",
     "zod": "^4.6.6",
     "micromatch": "^4.0.8",
-    "braces": "^3.0.3"
+    "js-yaml": "^4.3.2"
   }
 }
