@@ -38,6 +38,6 @@
     "cross-spawn": "^7.1.1",
     "source-map-js": "^1.2.2",
     "zod": "^4.6.6",
-    "@babel/runtime": "^7.26.10"
+    "got": "^11.8.5"
   }
 }
