@@ -1,5 +1,5 @@
 import dynamic from "next/dynamic";
-import React, { Suspense, memo, useEffect } from "react";
+import React, { Suspense, memo } from "react";
 import Loader from "./Loader";
 
 const CodeMirror = dynamic(() => import("@uiw/react-codemirror"), {
@@ -14,19 +14,13 @@ const CodeMenu = dynamic(() => import("./menus/CodeMenu"), {
 import { tokyoNightInit } from "@uiw/codemirror-theme-tokyo-night";
 import { tokyoNightDayInit } from "@uiw/codemirror-theme-tokyo-night-day";
 
-const vscodeKeymap = await (
-  await import("@replit/codemirror-vscode-keymap")
-).vscodeKeymap;
+const vscodeKeymap = await (await import("@replit/codemirror-vscode-keymap")).vscodeKeymap;
 const indentationMarkers = await (
   await import("@replit/codemirror-indentation-markers")
 ).indentationMarkers;
 const keymap = await (await import("@codemirror/view")).keymap;
-const openSearchPanel = await (
-  await import("@codemirror/search")
-).openSearchPanel;
-const colorPicker = await (
-  await import("@replit/codemirror-css-color-picker")
-).colorPicker;
+const openSearchPanel = await (await import("@codemirror/search")).openSearchPanel;
+const colorPicker = await (await import("@replit/codemirror-css-color-picker")).colorPicker;
 
 import { useContextMenu } from "react-contexify";
 
@@ -43,12 +37,7 @@ type EditorProps = {
   onChange?: Function | any;
 };
 
-const UnmemoEditor: React.FC<EditorProps> = ({
-  language,
-  code,
-  theme,
-  onChange,
-}) => {
+const UnmemoEditor: React.FC<EditorProps> = ({ language, code, theme, onChange }) => {
   const setup = {
     defaultKeymap: false,
     foldGutter: true,

@@ -21,3 +21,17 @@ We are not ready to take credits of someone's hard work. Please support [Wandbox
 We would love you to contribute to such a young project. We don't have any contribution guides in the moment. But we will have one in the near future.
 
 Now, If you know what you are doing, YES ! You can contribute and support our work with Pull Requests. Thank you in advance !
+
+## Development
+
+Install dependencies with `npm ci`. Static checks use the Oxc toolchain, configured in `.oxlintrc.json` and `.oxfmtrc.json`:
+
+| Command | What it does |
+| --- | --- |
+| `npm run lint` | Lint with oxlint |
+| `npm run lint:fix` | Apply oxlint's safe fixes |
+| `npm run format` | Format with oxfmt |
+| `npm run format:check` | Check formatting without writing |
+| `npm run build` | Production Next.js build |
+
+The legacy `.eslintrc.json` is left in place for compatibility; no CI workflow references it. The `prettier` dependency stays because the in-app "Format code" action uses `prettier/standalone` at runtime.

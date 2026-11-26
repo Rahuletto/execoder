@@ -5,10 +5,9 @@ import { useRouter } from "next/router";
 import Dropdown from "react-dropdown";
 import "react-dropdown/style.css";
 
-const CodeEditor = dynamic(
-  () => import("../components/CodeEditor").then((mod) => mod.default),
-  { ssr: false }
-);
+const CodeEditor = dynamic(() => import("../components/CodeEditor").then((mod) => mod.default), {
+  ssr: false,
+});
 import styles from "../styles/Home.module.css";
 
 import React, { useEffect, useState, useCallback } from "react";
@@ -25,7 +24,7 @@ import { GetServerSidePropsContext } from "next";
 export default function Code() {
   const router = useRouter();
 
-  const [code, setCode] = useState('');
+  const [code, setCode] = useState("");
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
   const [error, setError] = useState("");
@@ -35,37 +34,35 @@ export default function Code() {
   const [compiler, setCompiler] = useState<string>(null);
   const [list, setList] = useState<{ value: string; label: string }[]>([]);
 
-  const [lang, setLang] = useState('javascript');
+  const [lang, setLang] = useState("javascript");
   const [language, setLanguage] = useState(loadLanguage(lang as Languages));
 
   const [theme, setTheme] = useState<"light" | "dark" | string>();
 
   useEffect(() => {
     setTheme(localStorage.getItem("theme") || "dark");
-    setCode(router.query.prog as string)
-    setLang((router.query.lang as string).replaceAll('cpp', 'objectiveCpp'))
+    setCode(router.query.prog as string);
+    setLang((router.query.lang as string).replaceAll("cpp", "objectiveCpp"));
   }, []);
 
   useEffect(() => {
     setLanguage(loadLanguage(lang as Languages));
 
-    getCompilers(LanguagesArray.find((a) => a.language == lang)?.key || LanguagesArray.find((a) => a.language == 'c').key).then(
-      (c) => {
-        const l: { value: string; label: string }[] = [];
-        c.forEach((comp) => {
-          l.push({
-            value: comp.name,
-            label:
-              comp["display-name"] +
-              " " +
-              comp.version.replace(/ *\([^)]*\) */g, ""),
-          });
+    getCompilers(
+      LanguagesArray.find((a) => a.language == lang)?.key ||
+        LanguagesArray.find((a) => a.language == "c").key,
+    ).then((c) => {
+      const l: { value: string; label: string }[] = [];
+      c.forEach((comp) => {
+        l.push({
+          value: comp.name,
+          label: comp["display-name"] + " " + comp.version.replace(/ *\([^)]*\) */g, ""),
         });
+      });
 
-        setCompiler(c[0].name);
-        setList(l);
-      }
-    );
+      setCompiler(c[0].name);
+      setList(l);
+    });
   }, [lang]);
 
   const onChange = useCallback((value: string) => {
@@ -101,7 +98,7 @@ export default function Code() {
 
   function newCoder() {
     const confirmation = confirm(
-      "Are you sure you want to create new coder?\nThe contents will not be saved!"
+      "Are you sure you want to create new coder?\nThe contents will not be saved!",
     );
     if (confirmation == true) {
       localStorage.setItem("code", "");
@@ -149,12 +146,7 @@ export default function Code() {
                 }}
               />
             </div>
-            <CodeEditor
-              code={code}
-              language={language}
-              theme={theme}
-              onChange={onChange}
-            />
+            <CodeEditor code={code} language={language} theme={theme} onChange={onChange} />
           </div>
           <div className={styles.right}>
             <div className={styles.compilers}>
@@ -184,18 +176,16 @@ export default function Code() {
                   compiling
                     ? styles.compilit
                     : output
-                    ? styles.output
-                    : error
-                    ? styles.error
-                    : styles.output
+                      ? styles.output
+                      : error
+                        ? styles.error
+                        : styles.output
                 }
               >
                 {!error && !output && compiling ? (
                   <>
                     <h2>Compiling</h2>
-                    <pre className={[styles.out, styles.clr].join(" ")}>
-                      Beep boop. Boop beep ?
-                    </pre>
+                    <pre className={[styles.out, styles.clr].join(" ")}>Beep boop. Boop beep ?</pre>
                   </>
                 ) : error && output ? (
                   <>
@@ -223,62 +213,14 @@ export default function Code() {
   );
 }
 
-const formatCode = async (code: string, language: string) => {
-  const prettier = await import("prettier/standalone");
-  const babylonParser = await import("prettier/parser-babel");
-  const css = await import("prettier/parser-postcss");
-  const html = await import("prettier/parser-html");
-  const angular = await import("prettier/parser-angular");
-  const markdown = await import("prettier/parser-markdown");
-  const typescript = await import("prettier/parser-typescript");
-  const yaml = await import("prettier/parser-yaml");
-
-  let parser = "babel";
-
-  switch (language) {
-    case "angular":
-      parser = "angular";
-      break;
-    case "css":
-      parser = "css";
-      break;
-    case "markdown":
-    case "mdx":
-      parser = "markdown";
-      break;
-    case "html":
-      parser = "html";
-      break;
-    case "typescript":
-    case "tsx":
-      parser = "typescript";
-      break;
-    case "yaml":
-      parser = "yaml";
-      break;
-    default:
-      parser = "babel";
-      break;
-  }
-
-  return prettier.format(code, {
-    parser: parser,
-    plugins: [babylonParser, css, html, markdown, typescript, yaml, angular],
-    semi: true,
-    singleQuote: true,
-    bracketSpacing: true,
-    bracketSameLine: true,
-    endOfLine: "auto",
-  });
-};
-
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  if (!context.query.lang || !context.query.prog) return {
-    redirect: {
-      permanent: false,
-      destination: "/"
-    }
-  }
+  if (!context.query.lang || !context.query.prog)
+    return {
+      redirect: {
+        permanent: false,
+        destination: "/",
+      },
+    };
 
   return { props: {} };
 }
