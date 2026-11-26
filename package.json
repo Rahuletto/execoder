@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
   },
   "license": "MPL-2.0",
   "dependencies": {
@@ -46,5 +49,9 @@
     "picomatch": "^2.3.2",
     "postcss": "^8.5.23",
     "semver": "^7.5.2"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0"
   }
 }
