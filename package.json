@@ -35,6 +35,7 @@
     "wandbox-api-updated": "^1.0.4"
   },
   "overrides": {
-    "cross-spawn": "^7.1.1"
+    "cross-spawn": "^7.1.1",
+    "source-map-js": "^1.2.2"
   }
 }
