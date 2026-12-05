@@ -38,6 +38,7 @@
     "cross-spawn": "^7.1.1",
     "source-map-js": "^1.2.2",
     "zod": "^4.6.6",
-    "micromatch": "^4.0.8"
+    "micromatch": "^4.0.8",
+    "braces": "^3.0.3"
   }
 }
