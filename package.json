@@ -43,6 +43,7 @@
     "flatted": "^3.4.2",
     "npm": "^11.11.1",
     "pacote": "^21.5.1",
-    "picomatch": "^2.3.2"
+    "picomatch": "^2.3.2",
+    "postcss": "^8.5.23"
   }
 }
