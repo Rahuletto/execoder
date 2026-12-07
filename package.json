@@ -27,7 +27,6 @@
     "@uiw/codemirror-theme-tokyo-night": "^4.21.9",
     "@uiw/codemirror-theme-tokyo-night-day": "^4.21.9",
     "@uiw/react-codemirror": "^4.21.9",
-    "@vercel/analytics": "^1.0.2",
     "@vinext/cloudflare": "^1.5.0",
     "eslint": "8.47.0",
     "eslint-config-next": "15.5.29",
@@ -40,8 +39,7 @@
     "react-icons": "^4.10.1",
     "react-loading-skeleton": "^3.3.1",
     "typescript": "5.1.6",
-    "vinext": "^1.4.7",
-    "wandbox-api-updated": "^1.0.4"
+    "vinext": "^1.4.7"
   },
   "overrides": {
     "cross-spawn": "^7.1.1",

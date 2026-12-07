@@ -5,7 +5,6 @@ import "react-loading-skeleton/dist/skeleton.css";
 
 // NEXTJS
 import type { AppProps } from "next/app";
-import { Analytics } from "@vercel/analytics/react";
 import { useEffect } from "react";
 
 // FONT
@@ -51,7 +50,6 @@ export default function App({ Component, pageProps }: AppProps) {
         `}
       </style>
 
-      <Analytics />
       <Component {...pageProps} />
     </>
   );

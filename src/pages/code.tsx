@@ -12,7 +12,7 @@ import styles from "../styles/Home.module.css";
 
 import React, { useEffect, useState, useCallback } from "react";
 
-import { fromString, getCompilers } from "wandbox-api-updated/lib";
+import { fromString, getCompilers } from "../utils/wandbox";
 
 import { loadLanguage } from "@uiw/codemirror-extensions-langs";
 import { Languages, LanguagesArray, LanguagesOption } from "../utils/languages";
