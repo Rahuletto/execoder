@@ -9,14 +9,18 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",
-    "format:check": "oxfmt --check"
+    "format:check": "oxfmt --check",
+    "dev:vinext": "vite dev --port 3001",
+    "build:vinext": "vite build",
+    "start:vinext": "vite preview",
+    "deploy:vinext": "vinext-cloudflare deploy"
   },
   "license": "MPL-2.0",
   "dependencies": {
     "@replit/codemirror-css-color-picker": "^6.0.0",
     "@replit/codemirror-indentation-markers": "^6.4.3",
     "@replit/codemirror-vscode-keymap": "^6.0.2",
-    "@types/node": "20.5.4",
+    "@types/node": "^22.12.0",
     "@types/react": "18.2.21",
     "@types/react-dom": "18.2.7",
     "@uiw/codemirror-extensions-langs": "^4.21.9",
@@ -24,17 +28,19 @@
     "@uiw/codemirror-theme-tokyo-night-day": "^4.21.9",
     "@uiw/react-codemirror": "^4.21.9",
     "@vercel/analytics": "^1.0.2",
+    "@vinext/cloudflare": "^1.5.0",
     "eslint": "8.47.0",
     "eslint-config-next": "15.5.29",
     "next": "15.5.29",
     "prettier": "^2.8.8",
-    "react": "18.2.0",
+    "react": "^19.2.6",
     "react-contexify": "^6.0.0",
-    "react-dom": "18.2.0",
+    "react-dom": "^19.2.6",
     "react-dropdown": "^1.11.0",
     "react-icons": "^4.10.1",
     "react-loading-skeleton": "^3.3.1",
     "typescript": "5.1.6",
+    "vinext": "^1.4.7",
     "wandbox-api-updated": "^1.0.4"
   },
   "overrides": {
@@ -48,10 +54,20 @@
     "pacote": "^21.5.1",
     "picomatch": "^2.3.2",
     "postcss": "^8.5.23",
-    "semver": "^7.5.2"
+    "semver": "^7.5.2",
+    "react-dropdown": {
+      "react": "$react",
+      "react-dom": "$react-dom"
+    }
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0-rc.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "cf": "^1.0.0-rc.7",
     "oxfmt": "^0.81.0",
-    "oxlint": "^1.96.0"
+    "oxlint": "^1.96.0",
+    "postcss": "^8.5.23",
+    "vite": "8.3.0",
+    "vite-css-modules": "^1.16.1"
   }
 }
