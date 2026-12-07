@@ -35,7 +35,7 @@ export default function Code() {
   const [list, setList] = useState<{ value: string; label: string }[]>([]);
 
   const [lang, setLang] = useState("javascript");
-  const [language, setLanguage] = useState(loadLanguage(lang as Languages));
+  const [language, setLanguage] = useState(loadLanguage(lang as Parameters<typeof loadLanguage>[0]));
 
   const [theme, setTheme] = useState<"light" | "dark" | string>();
 
@@ -46,7 +46,7 @@ export default function Code() {
   }, []);
 
   useEffect(() => {
-    setLanguage(loadLanguage(lang as Languages));
+    setLanguage(loadLanguage(lang as Parameters<typeof loadLanguage>[0]));
 
     getCompilers(
       LanguagesArray.find((a) => a.language == lang)?.key ||
